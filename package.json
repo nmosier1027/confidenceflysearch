@@ -1,0 +1,8 @@
+{
+  "name": "confidenceflysearch",
+  "private": true,
+  "description": "Static site + Netlify Functions",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

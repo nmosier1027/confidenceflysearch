@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Free AI Visibility Check — Confidence Fly Search</title>
+<meta name="description" content="Free AI visibility check: see whether ChatGPT and Perplexity mention and cite your business for the questions your buyers ask, and which competitors show up instead."/>
+<meta property="og:title" content="Free AI Visibility Check — Confidence Fly Search"/>
+<meta property="og:description" content="Does AI recommend your business? Test 3 buyer questions in ChatGPT and Perplexity in about a minute."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://confidenceflysearch.com/ai-visibility-check"/>
+<link rel="canonical" href="https://confidenceflysearch.com/ai-visibility-check"/>
+<link rel="icon" type="image/png" href="logo.png"/>
+<meta property="og:image" content="https://confidenceflysearch.com/logo.png"/>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CN6EXCWFEB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CN6EXCWFEB');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Lora:ital@1&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ========================================
+   CONFIDENCE FLY SEARCH — AI VISIBILITY AUDIT PAGE
+   Colors: #0C2E47, #07699A, #BDBEBF
+   Fonts: Montserrat, Lora, Lexend
+   ======================================== */
+
+:root {
+  --navy: #0C2E47;
+  --blue: #07699A;
+  --silver: #BDBEBF;
+  --gold: #f4ca50;
+  --white: #FFFFFF;
+  --offwhite: #F5F6F7;
+  --dark-text: #1A1A2E;
+  --muted: #5A6677;
+  --light-border: #E2E8F0;
+  --gradient: linear-gradient(135deg, #0C2E47 0%, #07699A 100%);
+  --max-width: 1200px;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+}
+
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'Lexend', system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--dark-text);
+  background: var(--white);
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--navy);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.nav.scrolled {
+  box-shadow: 0 2px 20px rgba(12, 46, 71, 0.3);
+}
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 130px;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.nav-brand img {
+  height: 120px;
+  width: auto;
+  max-width: 500px;
+  object-fit: contain;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Lexend', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: rgba(255,255,255,0.8);
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--white);
+}
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 1px;
+}
+.nav-cta {
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: var(--gold) !important;
+  color: var(--navy) !important;
+  padding: 10px 20px;
+  border-radius: var(--radius-btn);
+  transition: background 0.2s, transform 0.2s;
+}
+.nav-cta:hover {
+  background: #e6b93e !important;
+  transform: translateY(-1px);
+}
+
+/* Mobile hamburger */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: white;
+  margin: 6px 0;
+  transition: all 0.3s;
+  border-radius: 1px;
+}
+.nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+/* Mobile menu */
+.nav-mobile {
+  display: none;
+  position: fixed;
+  top: 130px;
+  right: 0;
+  bottom: 0;
+  width: 280px;
+  background: var(--navy);
+  padding: 32px 24px;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.3);
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a {
+  font-family: 'Lexend', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: color 0.2s;
+}
+.nav-mobile a:hover { color: white; }
+.nav-mobile .nav-cta {
+  margin-top: 16px;
+  text-align: center;
+  display: block;
+  border-bottom: none;
+}
+.nav-overlay {
+  display: none;
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 998;
+}
+.nav-overlay.open { display: block; }
+
+/* ========================================
+   HERO
+   ======================================== */
+.hero {
+  background: var(--gradient);
+  padding: 190px 0 96px;
+  overflow: hidden;
+  text-align: center;
+}
+.hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-content {
+  max-width: 700px;
+}
+.hero-eyebrow {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  line-height: 1.15;
+}
+.hero-body {
+  font-size: 18px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 32px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  display: inline-block;
+  text-align: center;
+}
+.btn-primary {
+  background: var(--white);
+  color: var(--navy);
+}
+.btn-primary:hover {
+  background: var(--offwhite);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255,255,255,0.4);
+}
+.btn-secondary:hover {
+  border-color: white;
+  background: rgba(255,255,255,0.1);
+}
+.btn-blue {
+  background: var(--gold);
+  color: var(--navy);
+}
+.btn-blue:hover {
+  background: #e6b93e;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(244,202,80,0.3);
+}
+
+/* ========================================
+   SECTION STYLES
+   ======================================== */
+.section {
+  padding: 80px 0;
+}
+.section-alt {
+  background: var(--offwhite);
+}
+.section-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.section h2 {
+  font-size: clamp(28px, 3.5vw, 40px);
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+.section-sub {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--navy);
+  opacity: 0.7;
+  margin-bottom: 48px;
+}
+
+/* ========================================
+   WHAT YOU GET - CARDS GRID
+   ======================================== */
+.what-you-get-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.what-card {
+  background: var(--white);
+  border-radius: var(--radius-card);
+  padding: 32px 28px;
+  border: 1px solid var(--light-border);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.what-card:hover {
+  box-shadow: 0 8px 30px rgba(12, 46, 71, 0.08);
+  transform: translateY(-4px);
+}
+.what-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(7, 105, 154, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.what-card-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--blue);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.what-card h3 {
+  font-size: 20px;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.what-card p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ========================================
+   PRICING PACKAGES
+   ======================================== */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.pricing-card {
+  background: var(--white);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--light-border);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+}
+.pricing-card:hover {
+  box-shadow: 0 8px 30px rgba(12, 46, 71, 0.08);
+  transform: translateY(-4px);
+}
+.pricing-card.flagship {
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 30px rgba(244, 202, 80, 0.15);
+}
+.pricing-card.flagship:hover {
+  box-shadow: 0 12px 40px rgba(244, 202, 80, 0.25);
+}
+.pricing-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+.pricing-title {
+  font-size: 18px;
+  color: var(--navy);
+  margin-bottom: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.pricing-price {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.pricing-period {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.pricing-description {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  flex-grow: 1;
+}
+.pricing-cta {
+  align-self: flex-start;
+}
+
+/* ========================================
+   CALENDLY SECTION
+   ======================================== */
+.calendly-section {
+  background: var(--offwhite);
+  border-radius: var(--radius-card);
+  padding: 48px;
+  text-align: center;
+  margin-top: 48px;
+}
+.calendly-placeholder {
+  background: var(--white);
+  border: 2px dashed var(--light-border);
+  border-radius: var(--radius-card);
+  padding: 60px 40px;
+  margin-bottom: 24px;
+}
+.calendly-placeholder-text {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.calendly-placeholder-note {
+  font-size: 13px;
+  color: var(--silver);
+  font-style: italic;
+}
+.calendly-fallback {
+  margin-top: 24px;
+}
+
+/* ========================================
+   FAQ / ACCORDION
+   ======================================== */
+.faq-section {
+  margin-top: 48px;
+}
+.faq-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--light-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.faq-question {
+  width: 100%;
+  padding: 20px 24px;
+  text-align: left;
+  background: var(--white);
+  border: none;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--navy);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+}
+.faq-question:hover {
+  background: var(--offwhite);
+}
+.faq-toggle {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.faq-toggle::after {
+  content: '+';
+  font-size: 24px;
+  color: var(--blue);
+  font-weight: 400;
+}
+.faq-item.open .faq-toggle::after {
+  content: '−';
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+.faq-item.open .faq-answer {
+  max-height: 500px;
+  padding: 0 24px 20px 24px;
+}
+.faq-answer-text {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ========================================
+   CTA SECTION
+   ======================================== */
+.cta-section {
+  background: var(--gradient);
+  padding: 80px 0;
+}
+.cta-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 24px;
+}
+.cta-inner h2 {
+  color: var(--white);
+  font-size: clamp(26px, 3.5vw, 38px);
+  margin-bottom: 12px;
+}
+.cta-sub {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 19px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 32px;
+}
+.cta-form {
+  display: flex;
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto 16px;
+}
+.cta-form input {
+  flex: 1;
+  font-family: 'Lexend', sans-serif;
+  font-size: 15px;
+  padding: 14px 20px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius-btn);
+  background: rgba(255,255,255,0.1);
+  color: white;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.cta-form input::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+.cta-form input:focus {
+  border-color: rgba(255,255,255,0.6);
+}
+.cta-form button {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  background: var(--white);
+  color: var(--navy);
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.cta-form button:hover {
+  background: var(--offwhite);
+  transform: translateY(-1px);
+}
+.cta-fine {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.footer {
+  background: var(--navy);
+  padding: 64px 0 32px;
+}
+.footer-grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.footer-brand img {
+  height: 80px;
+  width: auto;
+  max-width: 360px;
+  object-fit: contain;
+}
+.footer-tagline {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  max-width: 320px;
+  line-height: 1.7;
+}
+.footer h4 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 16px;
+}
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-links a {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--white); }
+.footer-bottom {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 24px 24px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 900px) {
+  .what-you-get-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendly-section {
+    padding: 32px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+
+  .hero {
+    padding: 140px 0 72px;
+  }
+
+  .cta-form {
+    flex-direction: column;
+  }
+
+  body { font-size: 16px; }
+}
+
+/* ===== AI VISIBILITY AUDIT additions ===== */
+.hero-price-note { margin-top: 18px; font-size: 14px; color: rgba(255,255,255,0.7); }
+.what-you-get-grid.three { grid-template-columns: repeat(3, 1fr); }
+.what-you-get-grid.two { grid-template-columns: repeat(2, 1fr); max-width: 920px; margin-left: auto; margin-right: auto; }
+.who-fit { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(12,46,71,0.12); font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; color: #07699A; }
+.pricing-fit { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: #07699A; margin: -4px 0 12px; }
+.pricing-grid.two { grid-template-columns: repeat(2, 1fr); max-width: 920px; margin-left: auto; margin-right: auto; }
+.pricing-list { list-style: none; margin: 0 0 28px; flex-grow: 1; }
+.pricing-list li { font-size: 15px; color: var(--dark-text); padding: 8px 0 8px 28px; position: relative; border-bottom: 1px solid var(--light-border); line-height: 1.5; }
+.pricing-list li:last-child { border-bottom: none; }
+.pricing-list li::before { content: ''; position: absolute; left: 4px; top: 15px; width: 10px; height: 6px; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); }
+.pricing-meta { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+.pricing-card .btn { align-self: stretch; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: step; }
+.step { background: var(--white); border: 1px solid var(--light-border); border-radius: var(--radius-card); padding: 28px 24px; }
+.step::before { counter-increment: step; content: counter(step); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: var(--white); font-family: 'Montserrat', sans-serif; font-weight: 700; margin-bottom: 16px; }
+.step h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; }
+.step p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+.about-strip { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; max-width: 900px; margin: 0 auto; }
+.about-strip img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 4px solid var(--white); box-shadow: 0 8px 30px rgba(12,46,71,0.12); }
+.about-strip p { color: var(--muted); margin-bottom: 12px; }
+.stat-row { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 16px; }
+.stat { font-family: 'Montserrat', sans-serif; flex: 1 1 0; min-width: 140px; }
+.stat strong { display: block; font-size: 32px; color: var(--blue); }
+.stat span { font-family: 'Lexend', sans-serif; font-size: 13px; color: var(--muted); }
+.center { text-align: center; }
+@media (max-width: 900px) {
+  .what-you-get-grid.three, .what-you-get-grid.two, .pricing-grid.two { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .about-strip { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .stat-row { justify-content: center; }
+}
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+/* ===== SAMPLE SNAPSHOT ===== */
+.sample-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: stretch; }
+.sample-card { background: var(--white); border: 1px solid var(--light-border); border-radius: var(--radius-card); padding: 32px 28px; }
+.sample-label { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+.sample-score { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.sample-score strong { font-family: 'Montserrat', sans-serif; font-size: 64px; line-height: 1; color: var(--blue); }
+.sample-score span { font-size: 18px; color: var(--muted); }
+.sample-band { display: inline-block; background: rgba(7,105,154,0.1); color: var(--navy); font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 100px; padding: 4px 12px; margin-bottom: 24px; }
+.sample-bars { display: grid; gap: 12px; }
+.sample-bar { display: grid; grid-template-columns: 110px 1fr 32px; align-items: center; gap: 10px; font-size: 14px; color: var(--navy); }
+.sample-track { height: 14px; background: var(--offwhite); border-radius: 4px; overflow: hidden; }
+.sample-fill { height: 100%; background: var(--silver); border-radius: 0 4px 4px 0; }
+.sample-bar.you .sample-fill { background: var(--blue); }
+.sample-bar.you { font-weight: 600; }
+.sample-bar b { text-align: right; font-weight: 600; }
+.sample-caption { font-size: 12px; color: var(--muted); margin-top: 16px; }
+.sample-findings { list-style: none; display: grid; gap: 18px; margin: 0 0 24px; }
+.sample-findings li { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: start; }
+.sample-findings strong { font-family: 'Montserrat', sans-serif; font-size: 28px; color: var(--navy); line-height: 1.1; }
+.sample-findings p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+.sample-fix { background: var(--offwhite); border-left: 4px solid var(--gold); border-radius: 8px; padding: 14px 18px; font-size: 15px; color: var(--dark-text); }
+.sample-fix b { color: var(--navy); }
+.sample-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 36px; }
+.btn-outline { background: transparent; color: var(--navy); border-color: var(--navy); }
+.btn-outline:hover { background: var(--navy); color: var(--white); }
+@media (max-width: 900px) { .sample-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .sample-bar { grid-template-columns: 96px 1fr 28px; font-size: 13px; } .sample-findings li { grid-template-columns: 64px 1fr; } .sample-findings strong { font-size: 24px; } }
+/* ========================================
+   MOBILE POLISH (phones)
+   ======================================== */
+@media (max-width: 600px) {
+  .nav-inner { height: 88px; padding: 0 16px; }
+  .nav-brand img { height: 80px; max-width: 62vw; }
+  .nav-toggle { padding: 10px; }
+  .nav-mobile { top: 88px; width: 100%; }
+  .container, .hero-inner, .aiva-inner { padding-left: 20px; padding-right: 20px; }
+  .hero, .hero.hero-sm { padding-top: 120px !important; padding-bottom: 56px !important; }
+  .hero-inner { gap: 0; }
+  .hero-announce { border-radius: 14px; padding: 8px 12px; font-size: 13px; line-height: 1.45; margin-bottom: 24px; }
+  .hero-eyebrow { font-size: 17px; line-height: 1.45; margin-bottom: 12px; }
+  .hero h1 { font-size: 30px !important; letter-spacing: 0.5px; margin-bottom: 16px; }
+  .hero-body { font-size: 16px; line-height: 1.6; margin-bottom: 28px; }
+  .hero-buttons { flex-direction: column; gap: 12px; }
+  .hero-buttons .btn { width: 100%; }
+  .btn { padding: 14px 20px; letter-spacing: 1.5px; }
+  .section, .aiva { padding: 56px 0; }
+  .section h2 { font-size: 26px; }
+  .aiva h2 { font-size: 26px; }
+  .section-sub { font-size: 16px; margin-bottom: 32px; }
+  .aiva-body { font-size: 16px; }
+  .aiva-tier { padding: 24px 20px; }
+}
+/* ===== Quick check ===== */
+.hidden { display: none !important; }
+.qc-wrap { max-width: 860px; }
+.qc-card { background: var(--white); border: 1px solid var(--light-border); border-radius: var(--radius-card); padding: 32px; box-shadow: 0 10px 30px rgba(12,46,71,0.06); }
+.qc-step { display: flex; align-items: center; gap: 12px; margin: 26px 0 12px; }
+.qc-step:first-child { margin-top: 0; }
+.qc-step span { width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: var(--gold); display: grid; place-items: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; flex: none; }
+.qc-step h2 { font-size: 19px; color: var(--navy); text-transform: uppercase; letter-spacing: .4px; margin: 0; }
+.qc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+.qc-grid.one { grid-template-columns: 1fr; max-width: 420px; }
+.qc-card label { display: block; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; color: var(--navy); margin-bottom: 6px; }
+.qc-card .opt { font-weight: 500; color: var(--muted); }
+.qc-card input { width: 100%; padding: 12px 14px; border: 1px solid #CBD5E1; border-radius: 8px; font: inherit; font-size: 16px; color: var(--dark-text); background: #fff; }
+.qc-card input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.qc-prompts { display: grid; gap: 10px; }
+.qc-hint, .qc-fine { font-size: 14px; color: var(--muted); margin: 0 0 12px; line-height: 1.55; }
+.qc-fine { font-size: 13px; margin-top: 10px; }
+.qc-fine a { color: var(--blue); text-decoration: underline; }
+.qc-ideas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.qc-ideas button { border: 1px solid var(--light-border); background: var(--offwhite); border-radius: 100px; padding: 6px 12px; font: inherit; font-size: 13px; color: var(--navy); cursor: pointer; }
+.qc-ideas button:hover { border-color: var(--blue); }
+.qc-err { color: #9B2C22; background: #F8D7D3; border-radius: 8px; padding: 0; font-size: 14px; }
+.qc-err:not(:empty) { padding: 10px 14px; margin: 12px 0; }
+.qc-go { margin-top: 16px; width: 100%; font-size: 15px; padding: 16px; }
+.qc-go:disabled { opacity: .6; cursor: wait; }
+.qc-results { margin-top: 28px; }
+.qc-progress { margin-bottom: 18px; }
+.qc-bar { height: 8px; background: var(--offwhite); border-radius: 8px; overflow: hidden; }
+.qc-bar i { display: block; height: 100%; width: 0; background: var(--blue); transition: width .4s; }
+#qcStatus { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.qc-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+.qc-kpi { background: var(--white); border: 1px solid var(--light-border); border-radius: 12px; padding: 16px 18px; }
+.qc-kpi b { display: block; font-family: 'Montserrat', sans-serif; font-size: 30px; color: var(--blue); line-height: 1.1; }
+.qc-kpi span { font-size: 13px; color: var(--muted); }
+.qc-verdict { background: var(--navy); color: #fff; border-radius: 12px; padding: 18px 22px; margin-bottom: 18px; font-size: 16px; line-height: 1.6; }
+.qc-verdict b { color: var(--gold); }
+.qc-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--light-border); border-radius: 12px; overflow: hidden; font-size: 14px; margin-bottom: 18px; }
+.qc-table th { background: var(--navy); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; }
+.qc-table td { padding: 10px 12px; border-top: 1px solid var(--light-border); vertical-align: top; }
+.qc-pill { display: inline-block; border-radius: 100px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; margin: 2px 4px 2px 0; }
+.qc-yes { background: #D9EFE0; color: #1E6B3A; } .qc-no { background: #F8D7D3; color: #9B2C22; } .qc-wait { background: var(--offwhite); color: var(--muted); } .qc-site { background: #E8F2F8; color: var(--blue); } .qc-comp { background: #FCEFC7; color: #7A5A00; }
+.qc-ans { background: #fff; border: 1px solid var(--light-border); border-radius: 12px; margin-bottom: 10px; }
+.qc-ans summary { cursor: pointer; padding: 14px 16px; font-weight: 600; color: var(--navy); list-style: none; }
+.qc-ans summary::-webkit-details-marker { display: none; }
+.qc-ans summary::after { content: '+'; float: right; color: var(--blue); font-weight: 700; }
+.qc-ans[open] summary::after { content: '−'; }
+.qc-ans .body { padding: 0 16px 16px; font-size: 14px; line-height: 1.6; color: var(--dark-text); }
+.qc-ans .txt { white-space: pre-wrap; background: var(--offwhite); border-radius: 8px; padding: 12px 14px; max-height: 320px; overflow: auto; }
+.qc-ans .src { margin-top: 10px; font-size: 13px; color: var(--muted); word-break: break-word; }
+.qc-ans mark { background: #FCEFC7; padding: 0 2px; border-radius: 3px; }
+.qc-cta { text-align: center; background: var(--offwhite); border-radius: 12px; padding: 30px 24px; margin-top: 10px; }
+.qc-mini { background: var(--white); border: 1px solid var(--light-border); border-radius: 12px; padding: 28px; margin-top: 16px; }
+.qc-mini h2 { font-size: clamp(20px, 2.6vw, 24px); color: var(--navy); text-transform: uppercase; margin: 6px 0 10px; }
+.qc-mini > p { color: var(--muted); margin-bottom: 16px; }
+.qc-mini label { display: block; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; color: var(--navy); margin: 0 0 6px; }
+.qc-mini .opt { font-weight: 500; color: var(--muted); }
+.qc-mini input, .qc-mini textarea { width: 100%; padding: 12px 14px; border: 1px solid #CBD5E1; border-radius: 8px; font: inherit; font-size: 16px; background: #fff; }
+.qc-mini textarea { resize: vertical; }
+.qc-mini input:focus, .qc-mini textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.qc-thanks { background: #D9EFE0; color: #1E6B3A; border-radius: 8px; padding: 14px 16px; font-size: 15px; }
+.qc-cta h2 { font-size: clamp(22px, 3vw, 28px); color: var(--navy); text-transform: uppercase; margin: 6px 0 10px; }
+.qc-cta p { max-width: 620px; margin: 0 auto 18px; color: var(--muted); }
+@media (max-width: 640px) {
+  .qc-card { padding: 22px 18px; }
+  .qc-grid { grid-template-columns: 1fr; }
+  .qc-kpis { grid-template-columns: 1fr; }
+  .qc-table { font-size: 13px; }
+  .qc-table th, .qc-table td { padding: 8px; }
+}
+
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free AI Visibility Check","url":"https://confidenceflysearch.com/ai-visibility-check","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"Confidence Fly Search","url":"https://confidenceflysearch.com"}}
+</script>
+<script async src="https://t.contentsquare.net/uxa/ef913ee0f8971.js"></script>
+</head>
+<body>
+
+<!-- ========================================
+     NAVIGATION
+     ======================================== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand"><img src="logo.png" alt="Confidence Fly Search"></a>
+
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/shop.html">Shop</a></li>
+      <li><a href="/consulting.html">Consulting</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/tools.html">Tools</a></li>
+      <li><a href="/aeo-checklist.html" class="nav-cta">Free Checklist</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-overlay" id="navOverlay"></div>
+<div class="nav-mobile" id="navMobile">
+  <a href="/">Home</a>
+  <a href="/shop.html">Shop</a>
+  <a href="/consulting.html">Consulting</a>
+  <a href="/about.html">About</a>
+  <a href="/blog/">Blog</a>
+  <a href="/aeo-checklist.html" class="nav-cta">Free Checklist</a>
+</div>
+
+<section class="hero">
+  <div class="hero-inner" style="grid-template-columns:1fr;max-width:860px">
+    <div class="hero-content" style="max-width:none">
+      <p class="hero-eyebrow">Free AI Visibility Check</p>
+      <h1>Does AI recommend your business?</h1>
+      <p class="hero-body">Ask ChatGPT and Perplexity up to 3 questions your buyers really ask. See whether you're named, whether your website is cited, and which competitors show up instead. Results in about a minute.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="check">
+  <div class="container qc-wrap">
+    <form class="qc-card" id="qcForm" novalidate>
+      <div class="qc-step"><span>1</span><h2>Your business</h2></div>
+      <div class="qc-grid">
+        <div><label for="qcBrand">Brand name</label><input id="qcBrand" name="brand" type="text" placeholder="Acme Coffee" autocomplete="organization" maxlength="80" required></div>
+        <div><label for="qcDomain">Website</label><input id="qcDomain" name="domain" type="text" placeholder="acmecoffee.com" autocomplete="url" maxlength="200" required></div>
+      </div>
+      <div class="qc-grid">
+        <div><label for="qcComp1">Competitor <span class="opt">(optional)</span></label><input id="qcComp1" type="text" placeholder="Competitor brand" maxlength="80"></div>
+        <div><label for="qcComp2">Competitor <span class="opt">(optional)</span></label><input id="qcComp2" type="text" placeholder="Competitor brand" maxlength="80"></div>
+      </div>
+
+      <div class="qc-step"><span>2</span><h2>Questions your buyers ask</h2></div>
+      <p class="qc-hint">Write them the way a customer would type them into ChatGPT. Don't include your brand name: the point is to see if AI brings you up on its own.</p>
+      <div class="qc-prompts">
+        <input id="qcP1" type="text" maxlength="220" placeholder="e.g. What's the best coffee subscription for espresso lovers?">
+        <input id="qcP2" type="text" maxlength="220" placeholder="e.g. Which coffee roasters ship fastest in the US?">
+        <input id="qcP3" type="text" maxlength="220" placeholder="e.g. Is a coffee subscription worth it?">
+      </div>
+      <div class="qc-ideas"><b>Ideas:</b>
+        <button type="button" data-t="What is the best [your product or service] for [type of customer]?">Best X for Y</button>
+        <button type="button" data-t="[Competitor] vs alternatives: which is better?">Alternatives</button>
+        <button type="button" data-t="How much does [your service] cost?">Cost</button>
+        <button type="button" data-t="Who are the top [your category] companies in [your city or region]?">Top companies</button>
+      </div>
+
+      <div class="qc-step"><span>3</span><h2>Where should we send a copy?</h2></div>
+      <div class="qc-grid one">
+        <div><label for="qcEmail">Work email</label><input id="qcEmail" name="email" type="email" placeholder="you@company.com" autocomplete="email" maxlength="254" required></div>
+      </div>
+      <p class="qc-fine">By running a check you agree to receive occasional emails about AI search from Confidence Fly Search. Unsubscribe anytime. Up to 2 free checks per day.</p>
+      <div id="qcErr" class="qc-err" role="alert" aria-live="polite"></div>
+      <button class="btn btn-blue qc-go" id="qcGo" type="submit">Run my free check</button>
+    </form>
+
+    <div id="qcResults" class="qc-results hidden" aria-live="polite">
+      <div class="qc-progress"><div class="qc-bar"><i id="qcBar"></i></div><p id="qcStatus">Asking ChatGPT and Perplexity…</p></div>
+      <div id="qcSummary"></div>
+      <div id="qcMatrix"></div>
+      <div id="qcDetails"></div>
+      <div id="qcCta" class="qc-cta hidden">
+        <p class="section-eyebrow">What this doesn't show</p>
+        <h2>A few questions on two engines is a starting point</h2>
+        <p>AI answers change with every phrasing, engine, and day. The AI Visibility Snapshot tests 25 real buyer questions across 3 engines, benchmarks you against competitors, maps the sources AI trusts in your category, and gives you the top 5 fixes.</p>
+        <div class="hero-buttons" style="justify-content:center">
+          <a href="https://nikifly.gumroad.com/l/ai-visibility-snapshot" target="_blank" rel="noopener" class="btn btn-blue buy-btn" data-tier="snapshot">Get the Snapshot &mdash; $297</a>
+          <a href="/ai-visibility-audit" class="btn btn-outline">See the full audit</a>
+        </div>
+        <p class="qc-fine" style="margin-top:14px"><a href="#check" id="qcAgain">Run another check</a></p>
+      </div>
+      <div id="qcMini" class="qc-mini hidden">
+        <p class="section-eyebrow">Free mini-report</p>
+        <h2>See how your AI visibility has trended</h2>
+        <p>This check is a snapshot of today. For a limited number of businesses each month, I'll pull a free mini-report from a large AI search database: the real AI prompts where your site already shows up, how often AI has linked to you month by month, and how you compare with one competitor.</p>
+        <form id="miniForm" novalidate>
+          <div class="qc-grid">
+            <div><label for="mName">Your name</label><input id="mName" type="text" maxlength="80" autocomplete="name"></div>
+            <div><label for="mRole">Role</label><input id="mRole" type="text" maxlength="80" placeholder="e.g. Marketing Director"></div>
+          </div>
+          <div class="qc-grid">
+            <div><label for="mSite">Website</label><input id="mSite" type="text" maxlength="200"></div>
+            <div><label for="mComp">Main competitor's website</label><input id="mComp" type="text" maxlength="200" placeholder="competitor.com"></div>
+          </div>
+          <label for="mNote">What do you most want to know about AI search? <span class="opt">(optional)</span></label>
+          <textarea id="mNote" rows="3" maxlength="800"></textarea>
+          <div id="mErr" class="qc-err" role="alert" aria-live="polite"></div>
+          <button class="btn btn-outline qc-go" id="mGo" type="submit">Request my free mini-report</button>
+          <p class="qc-fine">I review every request and reply within 3 business days. Spots are limited each month.</p>
+        </form>
+        <div id="miniThanks" class="qc-thanks hidden" role="status"><b>Request received.</b> I'll review it and reply to <span id="mEmailEcho"></span> within 3 business days.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="faq">
+  <div class="container">
+    <div class="center"><h2>About this check</h2></div>
+    <div class="faq-section"><div class="faq-items">
+      <div class="faq-item"><button class="faq-question"><span>Is this exactly what people see in ChatGPT?</span><span class="faq-toggle"></span></button>
+        <div class="faq-answer"><div class="faq-answer-text">Close, but not identical. The check uses ChatGPT's and Perplexity's own APIs with web search turned on, which is the same technology as the apps. Personal settings, chat history, and location still change what each person sees, so treat this as a snapshot, not a ranking.</div></div></div>
+      <div class="faq-item"><button class="faq-question"><span>Why does my brand show up in one answer and not another?</span><span class="faq-toggle"></span></button>
+        <div class="faq-answer"><div class="faq-answer-text">AI answers vary by wording, engine, and day. That's why a reliable picture needs many buyer questions run more than once. The Snapshot and full audit do exactly that.</div></div></div>
+      <div class="faq-item"><button class="faq-question"><span>What happens to my information?</span><span class="faq-toggle"></span></button>
+        <div class="faq-answer"><div class="faq-answer-text">Your questions are sent to OpenAI and Perplexity to generate answers. Your email is used to follow up about AI search; it's never sold or shared. Don't enter anything confidential.</div></div></div>
+    </div></div>
+  </div>
+</section>
+
+<form name="ai-mini-report" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="ai-mini-report">
+  <input name="bot-field"><input name="email"><input name="name"><input name="role"><input name="brand"><input name="website"><input name="competitor"><textarea name="note"></textarea><textarea name="quick_check_summary"></textarea>
+</form>
+<form name="ai-quick-check" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="ai-quick-check">
+  <input name="bot-field"><input name="email"><input name="brand"><input name="domain"><input name="competitors"><textarea name="prompts"></textarea>
+</form>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><img src="logo.png" alt="Confidence Fly Search"></div>
+      <p class="footer-tagline">SEO frameworks and consulting from Niki Mosier. Helping practitioners do their best work.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="/shop.html">Shop</a></li>
+        <li><a href="/consulting.html">Consulting</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/aeo-checklist.html">Free Checklist</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/niki-mosier/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:seo@nikimosier.com">Email</a></li>
+        <li><a href="https://nikimosier.com" target="_blank" rel="noopener">nikimosier.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Confidence Fly Search. All rights reserved.
+  </div>
+</footer>
+
+<!-- ========================================
+     SCRIPTS
+     ======================================== -->
+<script>
+// Sticky nav shadow on scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Mobile menu toggle
+const toggle = document.getElementById('navToggle');
+const mobile = document.getElementById('navMobile');
+const overlay = document.getElementById('navOverlay');
+
+function toggleMenu() {
+  toggle.classList.toggle('open');
+  mobile.classList.toggle('open');
+  overlay.classList.toggle('open');
+}
+
+toggle.addEventListener('click', toggleMenu);
+overlay.addEventListener('click', toggleMenu);
+
+// Close mobile menu on link click
+mobile.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (mobile.classList.contains('open')) toggleMenu();
+  });
+});
+
+// FAQ Accordion functionality
+const faqQuestions = document.querySelectorAll('.faq-question');
+
+faqQuestions.forEach(question => {
+  question.addEventListener('click', () => {
+    const faqItem = question.closest('.faq-item');
+    const isOpen = faqItem.classList.contains('open');
+
+    // Close all other items
+    document.querySelectorAll('.faq-item.open').forEach(item => {
+      if (item !== faqItem) {
+        item.classList.remove('open');
+      }
+    });
+
+    // Toggle current item
+    faqItem.classList.toggle('open');
+  });
+});
+</script>
+<script>
+(function () {
+  var API = '/api/quick-check';
+  var LABEL = { chatgpt: 'ChatGPT', perplexity: 'Perplexity' };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var reEsc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var nameRe = function (n) { return new RegExp('(^|[^A-Za-z0-9])(' + reEsc(n) + ')(?![A-Za-z0-9])', 'i'); };
+  var host = function (u) { try { return new URL(u).hostname.toLowerCase().replace(/^www\d?\./, ''); } catch (e) { return ''; } };
+  var normDomain = function (s) { return (s || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[\/?#]/)[0]; };
+  var track = function (ev, p) { try { if (window.gtag) gtag('event', ev, p || {}); } catch (e) {} };
+  var S = null;
+
+  document.querySelectorAll('.qc-ideas button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = ['qcP1', 'qcP2', 'qcP3'].map($).find(function (i) { return !i.value.trim(); }) || $('qcP3');
+      t.value = b.dataset.t; t.focus();
+      var s = t.value.indexOf('['); if (s > -1) t.setSelectionRange(s, t.value.indexOf(']') + 1);
+    });
+  });
+
+  function err(m) { $('qcErr').textContent = m || ''; }
+
+  async function post(body) {
+    var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    var j = {}; try { j = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.');
+    return j;
+  }
+
+  $('qcForm').addEventListener('submit', async function (e) {
+    e.preventDefault(); err('');
+    var brand = $('qcBrand').value.trim(), domain = normDomain($('qcDomain').value), email = $('qcEmail').value.trim();
+    var competitors = [$('qcComp1').value.trim(), $('qcComp2').value.trim()].filter(Boolean);
+    var prompts = ['qcP1', 'qcP2', 'qcP3'].map(function (id) { return $(id).value.trim(); }).filter(Boolean);
+    if (!brand) return err('Enter your brand name.');
+    if (!/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(domain)) return err('Enter your website, like yourbrand.com.');
+    if (!prompts.length) return err('Add at least one buyer question.');
+    if (prompts.some(function (p) { return /\[.*\]/.test(p); })) return err('Replace the [brackets] in your questions with your own words.');
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return err('Enter a valid email.');
+    $('qcGo').disabled = true; $('qcGo').textContent = 'Starting…';
+    try {
+      // Save the lead with Netlify Forms (best effort).
+      var fd = new URLSearchParams({ 'form-name': 'ai-quick-check', email: email, brand: brand, domain: domain, competitors: competitors.join(', '), prompts: prompts.join('\n') });
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd.toString() }).catch(function () {});
+      var st = await post({ action: 'start', email: email, brand: brand, domain: domain, competitors: competitors, prompts: prompts });
+      track('quick_check_start', { prompts: st.prompts.length });
+      S = { brand: brand, domain: domain, competitors: competitors, prompts: st.prompts, engines: st.engines, token: st.token, res: {} };
+      $('qcForm').classList.add('hidden'); $('qcResults').classList.remove('hidden');
+      $('qcCta').classList.add('hidden'); $('qcMini').classList.add('hidden'); $('miniForm').classList.remove('hidden'); $('miniThanks').classList.add('hidden'); $('qcSummary').innerHTML = ''; $('qcDetails').innerHTML = '';
+      window.scrollTo({ top: $('check').offsetTop - 100, behavior: 'smooth' });
+      render(); await runAll();
+    } catch (x) {
+      err(x.message);
+    } finally {
+      $('qcGo').disabled = false; $('qcGo').textContent = 'Run my free check';
+    }
+  });
+
+  async function runAll() {
+    var jobs = [];
+    S.prompts.forEach(function (_, i) { S.engines.forEach(function (g) { jobs.push([i, g]); }); });
+    var done = 0, total = jobs.length;
+    var bar = function () { $('qcBar').style.width = Math.round((done / total) * 100) + '%'; $('qcStatus').textContent = done < total ? 'Asking ChatGPT and Perplexity… ' + done + ' of ' + total + ' answers in' : 'Done. ' + total + ' answers analyzed.'; };
+    bar();
+    var worker = async function () {
+      while (jobs.length) {
+        var j = jobs.shift();
+        try { S.res[j[0] + '|' + j[1]] = await post({ action: 'run', token: S.token, i: j[0], engine: j[1] }); }
+        catch (x) { S.res[j[0] + '|' + j[1]] = { ok: false, error: x.message }; }
+        done++; bar(); render();
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+    $('qcCta').classList.remove('hidden');
+    $('qcMini').classList.remove('hidden');
+    $('mSite').value = S.domain;
+    track('quick_check_complete', { answers: total });
+  }
+
+  function analyze(r, g) {
+    if (!r || !r.ok) return null;
+    var cites = (g === 'perplexity' || !(r.cited || []).length) ? (r.cited || []).concat(r.sources || []) : r.cited;
+    var hosts = []; cites.forEach(function (u) { var h = host(u); if (h && hosts.indexOf(h) < 0) hosts.push(h); });
+    var owns = function (h, d) { return h === d || h.slice(-(d.length + 1)) === '.' + d; };
+    return {
+      named: nameRe(S.brand).test(r.text || ''),
+      cited: hosts.some(function (h) { return owns(h, S.domain); }),
+      comps: S.competitors.filter(function (c) { return nameRe(c).test(r.text || ''); }),
+      hosts: hosts
+    };
+  }
+
+  function highlight(t) {
+    var s = esc(t);
+    [S.brand].concat(S.competitors).forEach(function (n) {
+      s = s.replace(new RegExp('(^|[^A-Za-z0-9])(' + reEsc(esc(n)) + ')(?![A-Za-z0-9])', 'gi'), '$1<mark>$2</mark>');
+    });
+    return s;
+  }
+
+  function render() {
+    var A = [], cell = function (i, g) {
+      var r = S.res[i + '|' + g];
+      if (!r) return '<span class="qc-pill qc-wait">Waiting…</span>';
+      if (!r.ok) return '<span class="qc-pill qc-wait">Couldn\'t run</span>';
+      var a = analyze(r, g); A.push(a);
+      return (a.named ? '<span class="qc-pill qc-yes">Named</span>' : '<span class="qc-pill qc-no">Not named</span>') +
+        (a.cited ? '<span class="qc-pill qc-site">Site cited</span>' : '') +
+        a.comps.map(function (c) { return '<span class="qc-pill qc-comp">' + esc(c) + '</span>'; }).join('');
+    };
+    var rows = S.prompts.map(function (p, i) { return '<tr><td>' + esc(p) + '</td>' + S.engines.map(function (g) { return '<td>' + cell(i, g) + '</td>'; }).join('') + '</tr>'; }).join('');
+    $('qcMatrix').innerHTML = '<table class="qc-table"><tr><th>Buyer question</th>' + S.engines.map(function (g) { return '<th>' + LABEL[g] + '</th>'; }).join('') + '</tr>' + rows + '</table>';
+
+    var n = A.length;
+    if (n) {
+      var named = A.filter(function (a) { return a.named; }).length, cited = A.filter(function (a) { return a.cited; }).length;
+      var compCount = S.competitors.map(function (c) { return [c, A.filter(function (a) { return a.comps.indexOf(c) > -1; }).length]; }).sort(function (x, y) { return y[1] - x[1]; });
+      var hostCount = {}; A.forEach(function (a) { a.hosts.forEach(function (h) { if (h !== S.domain && h.slice(-(S.domain.length + 1)) !== '.' + S.domain) hostCount[h] = (hostCount[h] || 0) + 1; }); });
+      var topHosts = Object.keys(hostCount).sort(function (x, y) { return hostCount[y] - hostCount[x]; }).slice(0, 3);
+      var third = compCount.length && compCount[0][1]
+        ? '<div class="qc-kpi"><b>' + compCount[0][1] + ' of ' + n + '</b><span>answers name ' + esc(compCount[0][0]) + '</span></div>'
+        : '<div class="qc-kpi"><b>' + (topHosts[0] ? esc(topHosts[0]) : '—') + '</b><span>site AI cited most</span></div>';
+      $('qcSummary').innerHTML = '<div class="qc-kpis"><div class="qc-kpi"><b>' + named + ' of ' + n + '</b><span>answers name ' + esc(S.brand) + '</span></div><div class="qc-kpi"><b>' + cited + ' of ' + n + '</b><span>answers cite ' + esc(S.domain) + '</span></div>' + third + '</div>' +
+        '<div class="qc-verdict">' + verdict(named, cited, n, compCount, topHosts) + '</div>';
+    }
+    $('qcDetails').innerHTML = '<h3 style="color:var(--navy);margin:8px 0 10px;font-size:17px">The full answers</h3>' + S.prompts.map(function (p, i) {
+      return S.engines.map(function (g) {
+        var r = S.res[i + '|' + g]; if (!r) return '';
+        var a = analyze(r, g);
+        return '<details class="qc-ans"><summary>' + LABEL[g] + ': ' + esc(p) + '</summary><div class="body">' +
+          (r.ok ? '<div class="txt">' + highlight(r.text || '(No text returned)') + '</div>' + (a.hosts.length ? '<div class="src"><b>Sources cited:</b> ' + a.hosts.slice(0, 10).map(esc).join(', ') + '</div>' : '<div class="src">No sources cited.</div>')
+                : '<p>This answer couldn\'t be generated (' + esc(r.error || 'error') + ').</p>') + '</div></details>';
+      }).join('');
+    }).join('');
+  }
+
+  function verdict(named, cited, n, comps, hosts) {
+    var b = '<b>' + esc(S.brand) + '</b>';
+    var s;
+    if (named === 0) s = 'AI didn\'t mention ' + b + ' in any of these answers.';
+    else if (named === n) s = 'AI mentioned ' + b + ' in every answer. Nice.';
+    else s = 'AI mentioned ' + b + ' in ' + named + ' of ' + n + ' answers.';
+    if (named && cited < named) s += ' But it linked to your website in only ' + cited + (cited === 1 ? ' answer' : ' answers') + ', so buyers learn about you from other sites.';
+    var top = comps.filter(function (c) { return c[1] > named; })[0];
+    if (top) s += ' ' + esc(top[0]) + ' came up more often (' + top[1] + ' of ' + n + ').';
+    if (hosts.length) s += ' The sites AI leaned on most: ' + hosts.map(esc).join(', ') + '.';
+    return s;
+  }
+
+  $('miniForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var site = normDomain($('mSite').value), comp = normDomain($('mComp').value);
+    $('mErr').textContent = '';
+    if (!/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(site)) { $('mErr').textContent = 'Enter your website, like yourbrand.com.'; return; }
+    if (comp && !/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(comp)) { $('mErr').textContent = 'Check the competitor website.'; return; }
+    var summary = S ? S.prompts.map(function (p, i) { return p + ' -> ' + S.engines.map(function (g) { var a = analyze(S.res[i + '|' + g], g); return LABEL[g] + ': ' + (a ? (a.named ? 'named' : 'not named') + (a.cited ? ', cited' : '') : 'n/a'); }).join('; '); }).join('\n') : '';
+    var email = $('qcEmail').value.trim();
+    $('mGo').disabled = true;
+    try {
+      var body = new URLSearchParams({ 'form-name': 'ai-mini-report', email: email, name: $('mName').value.trim(), role: $('mRole').value.trim(), brand: S ? S.brand : '', website: site, competitor: comp, note: $('mNote').value.trim(), quick_check_summary: summary });
+      var r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
+      if (!r.ok) throw new Error();
+      $('mEmailEcho').textContent = email; $('miniForm').classList.add('hidden'); $('miniThanks').classList.remove('hidden');
+      track('mini_report_request');
+    } catch (x) {
+      $('mErr').textContent = 'That didn\'t go through. Please try again, or email seo@nikimosier.com.';
+    } finally { $('mGo').disabled = false; }
+  });
+
+  $('qcAgain').addEventListener('click', function (e) {
+    e.preventDefault(); $('qcResults').classList.add('hidden'); $('qcForm').classList.remove('hidden');
+    window.scrollTo({ top: $('check').offsetTop - 100, behavior: 'smooth' });
+  });
+})();
+</script>
+
+<script type="text/javascript">
+_linkedin_partner_id = "10071524";
+window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+</script><script type="text/javascript">
+(function(l) {
+if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
+window.lintrk.q=[]}
+var s = document.getElementsByTagName("script")[0];
+var b = document.createElement("script");
+b.type = "text/javascript";b.async = true;
+b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+s.parentNode.insertBefore(b, s);})(window.lintrk);
+</script>
+<noscript>
+<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10071524&fmt=gif" />
+</noscript>
+</body>
+</html>
