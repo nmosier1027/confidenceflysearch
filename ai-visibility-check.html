@@ -1153,6 +1153,14 @@ faqQuestions.forEach(question => {
 
   function err(m) { $('qcErr').textContent = m || ''; }
 
+  // Prefill from links (e.g. the AI Visibility Inspector extension): ?brand=&domain=&q1=&q2=&q3=
+  try {
+    var qp = new URLSearchParams(location.search);
+    [['brand', 'qcBrand'], ['domain', 'qcDomain'], ['q1', 'qcP1'], ['q2', 'qcP2'], ['q3', 'qcP3'], ['competitor', 'qcComp1']].forEach(function (m) {
+      var v = qp.get(m[0]); if (v) $(m[1]).value = v.slice(0, 220);
+    });
+  } catch (e) {}
+
   async function post(body) {
     var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     var j = {}; try { j = await r.json(); } catch (e) {}
