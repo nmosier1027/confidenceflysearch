@@ -1281,7 +1281,8 @@ faqQuestions.forEach(question => {
     if (named === 0) s = 'AI didn\'t mention ' + b + ' in any of these answers.';
     else if (named === n) s = 'AI mentioned ' + b + ' in every answer. Nice.';
     else s = 'AI mentioned ' + b + ' in ' + named + ' of ' + n + ' answers.';
-    if (named && cited < named) s += ' But it linked to your website in only ' + cited + (cited === 1 ? ' answer' : ' answers') + ', so buyers learn about you from other sites.';
+    if (named && cited === 0) s += ' But it never linked to your website, so buyers learn about you from other sites.';
+    else if (named && cited < named) s += ' But it linked to your website in only ' + cited + (cited === 1 ? ' answer' : ' answers') + ', so buyers learn about you from other sites.';
     var top = comps.filter(function (c) { return c[1] > named; })[0];
     if (top) s += ' ' + esc(top[0]) + ' came up more often (' + top[1] + ' of ' + n + ').';
     if (hosts.length) s += ' The sites AI leaned on most: ' + hosts.map(esc).join(', ') + '.';
