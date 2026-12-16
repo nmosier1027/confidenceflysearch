@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI Visibility Inspector — Free Chrome Extension for AI Search | Confidence Fly Search</title>
+<meta name="description" content="Free Chrome extension that checks if any page is ready for ChatGPT, Perplexity and Google AI Overviews: AI crawler access, readability and schema in one click."/>
+<meta property="og:title" content="AI Visibility Inspector — Free Chrome Extension"/>
+<meta property="og:description" content="Check if any page is ready for AI search in one click: crawler access, readability and schema."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://confidenceflysearch.com/ai-visibility-inspector"/>
+<link rel="canonical" href="https://confidenceflysearch.com/ai-visibility-inspector"/>
+<link rel="icon" type="image/png" href="logo.png"/>
+<meta property="og:image" content="https://confidenceflysearch.com/logo.png"/>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CN6EXCWFEB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CN6EXCWFEB');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Lora:ital@1&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ========================================
+   CONFIDENCE FLY SEARCH — AI VISIBILITY AUDIT PAGE
+   Colors: #0C2E47, #07699A, #BDBEBF
+   Fonts: Montserrat, Lora, Lexend
+   ======================================== */
+
+:root {
+  --navy: #0C2E47;
+  --blue: #07699A;
+  --silver: #BDBEBF;
+  --gold: #f4ca50;
+  --white: #FFFFFF;
+  --offwhite: #F5F6F7;
+  --dark-text: #1A1A2E;
+  --muted: #5A6677;
+  --light-border: #E2E8F0;
+  --gradient: linear-gradient(135deg, #0C2E47 0%, #07699A 100%);
+  --max-width: 1200px;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+}
+
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'Lexend', system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--dark-text);
+  background: var(--white);
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--navy);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.nav.scrolled {
+  box-shadow: 0 2px 20px rgba(12, 46, 71, 0.3);
+}
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 130px;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.nav-brand img {
+  height: 120px;
+  width: auto;
+  max-width: 500px;
+  object-fit: contain;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Lexend', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: rgba(255,255,255,0.8);
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--white);
+}
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 1px;
+}
+.nav-cta {
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: var(--gold) !important;
+  color: var(--navy) !important;
+  padding: 10px 20px;
+  border-radius: var(--radius-btn);
+  transition: background 0.2s, transform 0.2s;
+}
+.nav-cta:hover {
+  background: #e6b93e !important;
+  transform: translateY(-1px);
+}
+
+/* Mobile hamburger */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: white;
+  margin: 6px 0;
+  transition: all 0.3s;
+  border-radius: 1px;
+}
+.nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+/* Mobile menu */
+.nav-mobile {
+  display: none;
+  position: fixed;
+  top: 130px;
+  right: 0;
+  bottom: 0;
+  width: 280px;
+  background: var(--navy);
+  padding: 32px 24px;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.3);
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a {
+  font-family: 'Lexend', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: color 0.2s;
+}
+.nav-mobile a:hover { color: white; }
+.nav-mobile .nav-cta {
+  margin-top: 16px;
+  text-align: center;
+  display: block;
+  border-bottom: none;
+}
+.nav-overlay {
+  display: none;
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 998;
+}
+.nav-overlay.open { display: block; }
+
+/* ========================================
+   HERO
+   ======================================== */
+.hero {
+  background: var(--gradient);
+  padding: 190px 0 96px;
+  overflow: hidden;
+  text-align: center;
+}
+.hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-content {
+  max-width: 700px;
+}
+.hero-eyebrow {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  line-height: 1.15;
+}
+.hero-body {
+  font-size: 18px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 32px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  display: inline-block;
+  text-align: center;
+}
+.btn-primary {
+  background: var(--white);
+  color: var(--navy);
+}
+.btn-primary:hover {
+  background: var(--offwhite);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255,255,255,0.4);
+}
+.btn-secondary:hover {
+  border-color: white;
+  background: rgba(255,255,255,0.1);
+}
+.btn-blue {
+  background: var(--gold);
+  color: var(--navy);
+}
+.btn-blue:hover {
+  background: #e6b93e;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(244,202,80,0.3);
+}
+
+/* ========================================
+   SECTION STYLES
+   ======================================== */
+.section {
+  padding: 80px 0;
+}
+.section-alt {
+  background: var(--offwhite);
+}
+.section-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.section h2 {
+  font-size: clamp(28px, 3.5vw, 40px);
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+.section-sub {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--navy);
+  opacity: 0.7;
+  margin-bottom: 48px;
+}
+
+/* ========================================
+   WHAT YOU GET - CARDS GRID
+   ======================================== */
+.what-you-get-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.what-card {
+  background: var(--white);
+  border-radius: var(--radius-card);
+  padding: 32px 28px;
+  border: 1px solid var(--light-border);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.what-card:hover {
+  box-shadow: 0 8px 30px rgba(12, 46, 71, 0.08);
+  transform: translateY(-4px);
+}
+.what-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(7, 105, 154, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.what-card-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--blue);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.what-card h3 {
+  font-size: 20px;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.what-card p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ========================================
+   PRICING PACKAGES
+   ======================================== */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.pricing-card {
+  background: var(--white);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--light-border);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+}
+.pricing-card:hover {
+  box-shadow: 0 8px 30px rgba(12, 46, 71, 0.08);
+  transform: translateY(-4px);
+}
+.pricing-card.flagship {
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 30px rgba(244, 202, 80, 0.15);
+}
+.pricing-card.flagship:hover {
+  box-shadow: 0 12px 40px rgba(244, 202, 80, 0.25);
+}
+.pricing-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+.pricing-title {
+  font-size: 18px;
+  color: var(--navy);
+  margin-bottom: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.pricing-price {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.pricing-period {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.pricing-description {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  flex-grow: 1;
+}
+.pricing-cta {
+  align-self: flex-start;
+}
+
+/* ========================================
+   CALENDLY SECTION
+   ======================================== */
+.calendly-section {
+  background: var(--offwhite);
+  border-radius: var(--radius-card);
+  padding: 48px;
+  text-align: center;
+  margin-top: 48px;
+}
+.calendly-placeholder {
+  background: var(--white);
+  border: 2px dashed var(--light-border);
+  border-radius: var(--radius-card);
+  padding: 60px 40px;
+  margin-bottom: 24px;
+}
+.calendly-placeholder-text {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.calendly-placeholder-note {
+  font-size: 13px;
+  color: var(--silver);
+  font-style: italic;
+}
+.calendly-fallback {
+  margin-top: 24px;
+}
+
+/* ========================================
+   FAQ / ACCORDION
+   ======================================== */
+.faq-section {
+  margin-top: 48px;
+}
+.faq-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--light-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.faq-question {
+  width: 100%;
+  padding: 20px 24px;
+  text-align: left;
+  background: var(--white);
+  border: none;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--navy);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+}
+.faq-question:hover {
+  background: var(--offwhite);
+}
+.faq-toggle {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.faq-toggle::after {
+  content: '+';
+  font-size: 24px;
+  color: var(--blue);
+  font-weight: 400;
+}
+.faq-item.open .faq-toggle::after {
+  content: '−';
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+.faq-item.open .faq-answer {
+  max-height: 500px;
+  padding: 0 24px 20px 24px;
+}
+.faq-answer-text {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ========================================
+   CTA SECTION
+   ======================================== */
+.cta-section {
+  background: var(--gradient);
+  padding: 80px 0;
+}
+.cta-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 24px;
+}
+.cta-inner h2 {
+  color: var(--white);
+  font-size: clamp(26px, 3.5vw, 38px);
+  margin-bottom: 12px;
+}
+.cta-sub {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 19px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 32px;
+}
+.cta-form {
+  display: flex;
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto 16px;
+}
+.cta-form input {
+  flex: 1;
+  font-family: 'Lexend', sans-serif;
+  font-size: 15px;
+  padding: 14px 20px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius-btn);
+  background: rgba(255,255,255,0.1);
+  color: white;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.cta-form input::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+.cta-form input:focus {
+  border-color: rgba(255,255,255,0.6);
+}
+.cta-form button {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  background: var(--white);
+  color: var(--navy);
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.cta-form button:hover {
+  background: var(--offwhite);
+  transform: translateY(-1px);
+}
+.cta-fine {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.footer {
+  background: var(--navy);
+  padding: 64px 0 32px;
+}
+.footer-grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.footer-brand img {
+  height: 80px;
+  width: auto;
+  max-width: 360px;
+  object-fit: contain;
+}
+.footer-tagline {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  max-width: 320px;
+  line-height: 1.7;
+}
+.footer h4 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 16px;
+}
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-links a {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--white); }
+.footer-bottom {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 24px 24px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 900px) {
+  .what-you-get-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendly-section {
+    padding: 32px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+
+  .hero {
+    padding: 140px 0 72px;
+  }
+
+  .cta-form {
+    flex-direction: column;
+  }
+
+  body { font-size: 16px; }
+}
+
+/* ===== AI VISIBILITY AUDIT additions ===== */
+.hero-price-note { margin-top: 18px; font-size: 14px; color: rgba(255,255,255,0.7); }
+.what-you-get-grid.three { grid-template-columns: repeat(3, 1fr); }
+.what-you-get-grid.two { grid-template-columns: repeat(2, 1fr); max-width: 920px; margin-left: auto; margin-right: auto; }
+.who-fit { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(12,46,71,0.12); font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; color: #07699A; }
+.pricing-fit { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: #07699A; margin: -4px 0 12px; }
+.pricing-grid.two { grid-template-columns: repeat(2, 1fr); max-width: 920px; margin-left: auto; margin-right: auto; }
+.pricing-list { list-style: none; margin: 0 0 28px; flex-grow: 1; }
+.pricing-list li { font-size: 15px; color: var(--dark-text); padding: 8px 0 8px 28px; position: relative; border-bottom: 1px solid var(--light-border); line-height: 1.5; }
+.pricing-list li:last-child { border-bottom: none; }
+.pricing-list li::before { content: ''; position: absolute; left: 4px; top: 15px; width: 10px; height: 6px; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); }
+.pricing-meta { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+.pricing-card .btn { align-self: stretch; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: step; }
+.step { background: var(--white); border: 1px solid var(--light-border); border-radius: var(--radius-card); padding: 28px 24px; }
+.step::before { counter-increment: step; content: counter(step); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: var(--white); font-family: 'Montserrat', sans-serif; font-weight: 700; margin-bottom: 16px; }
+.step h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; }
+.step p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+.about-strip { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; max-width: 900px; margin: 0 auto; }
+.about-strip img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 4px solid var(--white); box-shadow: 0 8px 30px rgba(12,46,71,0.12); }
+.about-strip p { color: var(--muted); margin-bottom: 12px; }
+.stat-row { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 16px; }
+.stat { font-family: 'Montserrat', sans-serif; flex: 1 1 0; min-width: 140px; }
+.stat strong { display: block; font-size: 32px; color: var(--blue); }
+.stat span { font-family: 'Lexend', sans-serif; font-size: 13px; color: var(--muted); }
+.center { text-align: center; }
+@media (max-width: 900px) {
+  .what-you-get-grid.three, .what-you-get-grid.two, .pricing-grid.two { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .about-strip { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .stat-row { justify-content: center; }
+}
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+/* ===== SAMPLE SNAPSHOT ===== */
+.sample-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: stretch; }
+.sample-card { background: var(--white); border: 1px solid var(--light-border); border-radius: var(--radius-card); padding: 32px 28px; }
+.sample-label { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+.sample-score { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.sample-score strong { font-family: 'Montserrat', sans-serif; font-size: 64px; line-height: 1; color: var(--blue); }
+.sample-score span { font-size: 18px; color: var(--muted); }
+.sample-band { display: inline-block; background: rgba(7,105,154,0.1); color: var(--navy); font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 100px; padding: 4px 12px; margin-bottom: 24px; }
+.sample-bars { display: grid; gap: 12px; }
+.sample-bar { display: grid; grid-template-columns: 110px 1fr 32px; align-items: center; gap: 10px; font-size: 14px; color: var(--navy); }
+.sample-track { height: 14px; background: var(--offwhite); border-radius: 4px; overflow: hidden; }
+.sample-fill { height: 100%; background: var(--silver); border-radius: 0 4px 4px 0; }
+.sample-bar.you .sample-fill { background: var(--blue); }
+.sample-bar.you { font-weight: 600; }
+.sample-bar b { text-align: right; font-weight: 600; }
+.sample-caption { font-size: 12px; color: var(--muted); margin-top: 16px; }
+.sample-findings { list-style: none; display: grid; gap: 18px; margin: 0 0 24px; }
+.sample-findings li { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: start; }
+.sample-findings strong { font-family: 'Montserrat', sans-serif; font-size: 28px; color: var(--navy); line-height: 1.1; }
+.sample-findings p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+.sample-fix { background: var(--offwhite); border-left: 4px solid var(--gold); border-radius: 8px; padding: 14px 18px; font-size: 15px; color: var(--dark-text); }
+.sample-fix b { color: var(--navy); }
+.sample-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 36px; }
+.btn-outline { background: transparent; color: var(--navy); border-color: var(--navy); }
+.btn-outline:hover { background: var(--navy); color: var(--white); }
+@media (max-width: 900px) { .sample-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .sample-bar { grid-template-columns: 96px 1fr 28px; font-size: 13px; } .sample-findings li { grid-template-columns: 64px 1fr; } .sample-findings strong { font-size: 24px; } }
+/* ========================================
+   MOBILE POLISH (phones)
+   ======================================== */
+@media (max-width: 600px) {
+  .nav-inner { height: 88px; padding: 0 16px; }
+  .nav-brand img { height: 80px; max-width: 62vw; }
+  .nav-toggle { padding: 10px; }
+  .nav-mobile { top: 88px; width: 100%; }
+  .container, .hero-inner, .aiva-inner { padding-left: 20px; padding-right: 20px; }
+  .hero, .hero.hero-sm { padding-top: 120px !important; padding-bottom: 56px !important; }
+  .hero-inner { gap: 0; }
+  .hero-announce { border-radius: 14px; padding: 8px 12px; font-size: 13px; line-height: 1.45; margin-bottom: 24px; }
+  .hero-eyebrow { font-size: 17px; line-height: 1.45; margin-bottom: 12px; }
+  .hero h1 { font-size: 30px !important; letter-spacing: 0.5px; margin-bottom: 16px; }
+  .hero-body { font-size: 16px; line-height: 1.6; margin-bottom: 28px; }
+  .hero-buttons { flex-direction: column; gap: 12px; }
+  .hero-buttons .btn { width: 100%; }
+  .btn { padding: 14px 20px; letter-spacing: 1.5px; }
+  .section, .aiva { padding: 56px 0; }
+  .section h2 { font-size: 26px; }
+  .aiva h2 { font-size: 26px; }
+  .section-sub { font-size: 16px; margin-bottom: 32px; }
+  .aiva-body { font-size: 16px; }
+  .aiva-tier { padding: 24px 20px; }
+}
+/* ===== Quick check ===== */
+.hidden { display: none !important; }
+.qc-wrap { max-width: 860px; }
+.qc-card { background: var(--white); border: 1px solid var(--light-border); border-radius: var(--radius-card); padding: 32px; box-shadow: 0 10px 30px rgba(12,46,71,0.06); }
+.qc-step { display: flex; align-items: center; gap: 12px; margin: 26px 0 12px; }
+.qc-step:first-child { margin-top: 0; }
+.qc-step span { width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: var(--gold); display: grid; place-items: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; flex: none; }
+.qc-step h2 { font-size: 19px; color: var(--navy); text-transform: uppercase; letter-spacing: .4px; margin: 0; }
+.qc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+.qc-grid.one { grid-template-columns: 1fr; max-width: 420px; }
+.qc-card label { display: block; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; color: var(--navy); margin-bottom: 6px; }
+.qc-card .opt { font-weight: 500; color: var(--muted); }
+.qc-card input { width: 100%; padding: 12px 14px; border: 1px solid #CBD5E1; border-radius: 8px; font: inherit; font-size: 16px; color: var(--dark-text); background: #fff; }
+.qc-card input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.qc-prompts { display: grid; gap: 10px; }
+.qc-hint, .qc-fine { font-size: 14px; color: var(--muted); margin: 0 0 12px; line-height: 1.55; }
+.qc-fine { font-size: 13px; margin-top: 10px; }
+.qc-fine a { color: var(--blue); text-decoration: underline; }
+.qc-ideas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.qc-ideas button { border: 1px solid var(--light-border); background: var(--offwhite); border-radius: 100px; padding: 6px 12px; font: inherit; font-size: 13px; color: var(--navy); cursor: pointer; }
+.qc-ideas button:hover { border-color: var(--blue); }
+.qc-err { color: #9B2C22; background: #F8D7D3; border-radius: 8px; padding: 0; font-size: 14px; }
+.qc-err:not(:empty) { padding: 10px 14px; margin: 12px 0; }
+.qc-go { margin-top: 16px; width: 100%; font-size: 15px; padding: 16px; }
+.qc-go:disabled { opacity: .6; cursor: wait; }
+.qc-results { margin-top: 28px; }
+.qc-progress { margin-bottom: 18px; }
+.qc-bar { height: 8px; background: var(--offwhite); border-radius: 8px; overflow: hidden; }
+.qc-bar i { display: block; height: 100%; width: 0; background: var(--blue); transition: width .4s; }
+#qcStatus { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.qc-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+.qc-kpi { background: var(--white); border: 1px solid var(--light-border); border-radius: 12px; padding: 16px 18px; }
+.qc-kpi b { display: block; font-family: 'Montserrat', sans-serif; font-size: 30px; color: var(--blue); line-height: 1.1; }
+.qc-kpi span { font-size: 13px; color: var(--muted); }
+.qc-verdict { background: var(--navy); color: #fff; border-radius: 12px; padding: 18px 22px; margin-bottom: 18px; font-size: 16px; line-height: 1.6; }
+.qc-verdict b { color: var(--gold); }
+.qc-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--light-border); border-radius: 12px; overflow: hidden; font-size: 14px; margin-bottom: 18px; }
+.qc-table th { background: var(--navy); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; }
+.qc-table td { padding: 10px 12px; border-top: 1px solid var(--light-border); vertical-align: top; }
+.qc-pill { display: inline-block; border-radius: 100px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; margin: 2px 4px 2px 0; }
+.qc-yes { background: #D9EFE0; color: #1E6B3A; } .qc-no { background: #F8D7D3; color: #9B2C22; } .qc-wait { background: var(--offwhite); color: var(--muted); } .qc-site { background: #E8F2F8; color: var(--blue); } .qc-comp { background: #FCEFC7; color: #7A5A00; }
+.qc-ans { background: #fff; border: 1px solid var(--light-border); border-radius: 12px; margin-bottom: 10px; }
+.qc-ans summary { cursor: pointer; padding: 14px 16px; font-weight: 600; color: var(--navy); list-style: none; }
+.qc-ans summary::-webkit-details-marker { display: none; }
+.qc-ans summary::after { content: '+'; float: right; color: var(--blue); font-weight: 700; }
+.qc-ans[open] summary::after { content: '−'; }
+.qc-ans .body { padding: 0 16px 16px; font-size: 14px; line-height: 1.6; color: var(--dark-text); }
+.qc-ans .txt { white-space: pre-wrap; background: var(--offwhite); border-radius: 8px; padding: 12px 14px; max-height: 320px; overflow: auto; }
+.qc-ans .src { margin-top: 10px; font-size: 13px; color: var(--muted); word-break: break-word; }
+.qc-ans mark { background: #FCEFC7; padding: 0 2px; border-radius: 3px; }
+.qc-cta { text-align: center; background: var(--offwhite); border-radius: 12px; padding: 30px 24px; margin-top: 10px; }
+.qc-mini { background: var(--white); border: 1px solid var(--light-border); border-radius: 12px; padding: 28px; margin-top: 16px; }
+.qc-mini h2 { font-size: clamp(20px, 2.6vw, 24px); color: var(--navy); text-transform: uppercase; margin: 6px 0 10px; }
+.qc-mini > p { color: var(--muted); margin-bottom: 16px; }
+.qc-mini label { display: block; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; color: var(--navy); margin: 0 0 6px; }
+.qc-mini .opt { font-weight: 500; color: var(--muted); }
+.qc-mini input, .qc-mini textarea { width: 100%; padding: 12px 14px; border: 1px solid #CBD5E1; border-radius: 8px; font: inherit; font-size: 16px; background: #fff; }
+.qc-mini textarea { resize: vertical; }
+.qc-mini input:focus, .qc-mini textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.qc-thanks { background: #D9EFE0; color: #1E6B3A; border-radius: 8px; padding: 14px 16px; font-size: 15px; }
+.qc-cta h2 { font-size: clamp(22px, 3vw, 28px); color: var(--navy); text-transform: uppercase; margin: 6px 0 10px; }
+.qc-cta p { max-width: 620px; margin: 0 auto 18px; color: var(--muted); }
+@media (max-width: 640px) {
+  .qc-card { padding: 22px 18px; }
+  .qc-grid { grid-template-columns: 1fr; }
+  .qc-kpis { grid-template-columns: 1fr; }
+  .qc-table { font-size: 13px; }
+  .qc-table th, .qc-table td { padding: 8px; }
+}
+
+</style>
+<script async src="https://t.contentsquare.net/uxa/ef913ee0f8971.js"></script>
+<style>
+.ext-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.ext-shots img{width:100%;border-radius:10px;box-shadow:0 10px 30px rgba(12,46,71,.18);display:block}
+.ext-feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.ext-feat{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:22px 24px}
+.ext-feat h3{font-family:'Montserrat',sans-serif;color:#0C2E47;font-size:18px;margin:0 0 8px}
+.ext-feat p{margin:0;color:#3b4654;line-height:1.6}
+.ext-sign{max-width:640px;margin:0 auto;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:30px 32px;box-shadow:0 10px 30px rgba(12,46,71,.08)}
+.ext-sign label{display:block;font-weight:500;color:#0C2E47;margin:14px 0 6px}
+.ext-sign input[type=email],.ext-sign textarea{width:100%;box-sizing:border-box;border:1px solid #cfd8e3;border-radius:8px;padding:12px 14px;font:inherit;font-size:16px}
+.ext-sign textarea{min-height:96px;resize:vertical}
+.ext-sign .chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:400;color:#3b4654}
+.ext-sign .chk input{margin-top:4px}
+.ext-sign .fine{font-size:13px;color:#5A6677;margin-top:10px}
+.ext-sign button{margin-top:18px;width:100%}
+.ext-thanks{display:none;text-align:center;padding:10px 0}
+.ext-center{text-align:center}
+.ext-steps{max-width:760px;margin:0 auto;line-height:1.7}
+@media (max-width:860px){.ext-shots,.ext-feats{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AI Visibility Inspector","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://confidenceflysearch.com/ai-visibility-inspector","downloadUrl":"https://chromewebstore.google.com/detail/ai-visibility-inspector/alpbgjadlpdapcopgilnmcohbmbnpgap","author":{"@type":"Person","name":"Niki Mosier","url":"https://confidenceflysearch.com/about"},"publisher":{"@type":"Organization","name":"Confidence Fly Search","url":"https://confidenceflysearch.com"},"description":"Free Chrome extension that checks whether a web page is ready to be found and quoted by AI search: AI crawler access, readability, structured data, plus a live ChatGPT and Perplexity check."}
+</script>
+</head>
+<body>
+
+<!-- ========================================
+     NAVIGATION
+     ======================================== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand"><img src="logo.png" alt="Confidence Fly Search"></a>
+
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/shop.html">Shop</a></li>
+      <li><a href="/consulting.html">Consulting</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/tools.html">Tools</a></li>
+      <li><a href="/aeo-checklist.html" class="nav-cta">Free Checklist</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-overlay" id="navOverlay"></div>
+<div class="nav-mobile" id="navMobile">
+  <a href="/">Home</a>
+  <a href="/shop.html">Shop</a>
+  <a href="/consulting.html">Consulting</a>
+  <a href="/about.html">About</a>
+  <a href="/blog/">Blog</a>
+  <a href="/aeo-checklist.html" class="nav-cta">Free Checklist</a>
+</div>
+
+<section class="hero">
+  <div class="hero-inner" style="grid-template-columns:1fr;max-width:860px">
+    <div class="hero-content" style="max-width:none">
+      <p class="hero-eyebrow">Free Chrome extension</p>
+      <h1>AI Visibility Inspector</h1>
+      <p class="hero-body">Is this page ready to be found and quoted by ChatGPT, Perplexity and Google AI Overviews? Check AI crawler access, readability and schema in one click, then see if AI actually mentions the brand.</p>
+      <div class="hero-buttons">
+        <a href="https://chromewebstore.google.com/detail/ai-visibility-inspector/alpbgjadlpdapcopgilnmcohbmbnpgap" class="btn btn-primary" id="addChrome" target="_blank" rel="noopener">Add to Chrome — free</a>
+        <a href="#updates" class="btn btn-secondary">Get updates &amp; request features</a>
+      </div>
+      <p class="hero-price-note" style="margin-top:16px;color:rgba(255,255,255,.75);font-size:14px;">No account. No data collected. Checks run in your browser.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="ext-shots">
+      <img src="/images/extension/inspector-1.jpg" alt="AI Access tab showing which AI crawlers can reach the page" width="1280" height="800" loading="lazy">
+      <img src="/images/extension/inspector-2.jpg" alt="Readability tab flagging a missing H1 and thin content" width="1280" height="800" loading="lazy">
+      <img src="/images/extension/inspector-5.jpg" alt="Free AI check results showing how often ChatGPT and Perplexity name the brand" width="1280" height="800" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="ext-center" style="margin-bottom:28px">What it checks</h2>
+    <div class="ext-feats">
+      <div class="ext-feat"><h3>AI Access</h3><p>Whether robots.txt lets 12 AI crawlers reach the page, split into search crawlers (the answers people see) and training crawlers. Plus noindex, nosnippet, max-snippet, canonical, redirects, llms.txt and sitemap.</p></div>
+      <div class="ext-feat"><h3>Readability</h3><p>How much of the page AI can read without running JavaScript, plus the H1, answer-first intro, question-style headings, lists and tables, long paragraphs and thin content.</p></div>
+      <div class="ext-feat"><h3>Trust &amp; Schema</h3><p>JSON-LD structured data, Organization schema and sameAs links, page-type schema, authors, last-updated dates and FAQs.</p></div>
+      <div class="ext-feat"><h3>Test in AI</h3><p>Suggested buyer questions for the page, sent to a <a href="/ai-visibility-check">free live check</a> of whether ChatGPT and Perplexity name the brand and cite its site.</p></div>
+    </div>
+    <p class="ext-center" style="margin-top:26px">Copy a plain-text report or download a CSV to share with your team or developers.</p>
+  </div>
+</section>
+
+<section class="section" id="updates">
+  <div class="container">
+    <h2 class="ext-center">Get updates &amp; request features</h2>
+    <p class="ext-center" style="max-width:620px;margin:10px auto 26px">New checks are on the way. Leave your email to hear when they ship, and tell me what you'd like the extension to do next.</p>
+    <form class="ext-sign" id="extForm" name="extension-updates" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="extension-updates">
+      <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
+      <label for="extEmail">Email</label>
+      <input id="extEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required>
+      <label for="extReq">Feature request or feedback <span style="font-weight:300;color:#5A6677">(optional)</span></label>
+      <textarea id="extReq" name="request" maxlength="2000" placeholder="e.g. Check program schema, compare two pages, export to Google Sheets..."></textarea>
+      <label class="chk"><input type="checkbox" name="updates" value="yes" checked> Email me when new features ship. Unsubscribe anytime.</label>
+      <button type="submit" class="btn btn-primary" id="extGo">Send</button>
+      <p class="fine" id="extErr" style="color:#b42318;display:none"></p>
+      <div class="ext-thanks" id="extThanks"><h3 style="color:#0C2E47;font-family:Montserrat,sans-serif">Thanks, you're on the list.</h3><p>I read every request. If you need a hand with a page now, run the <a href="/ai-visibility-check">free AI check</a> or see the <a href="/ai-visibility-audit">AI Visibility Audit</a>.</p></div>
+    </form>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container ext-steps">
+    <h2 class="ext-center">Need the full picture?</h2>
+    <p class="ext-center">The extension checks one page at a time. An <a href="/ai-visibility-audit">AI Visibility Audit</a> tests real buyer questions across AI engines, benchmarks you against competitors, and gives you a prioritized roadmap.</p>
+    <p class="ext-center" style="font-size:14px;color:#5A6677;margin-top:18px"><a href="/extension-privacy">Extension privacy policy</a> · Questions: <a href="mailto:seo@nikimosier.com">seo@nikimosier.com</a></p>
+  </div>
+</section>
+
+<!-- ========================================
+     FOOTER
+     ======================================== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><img src="/logo.png" alt="Confidence Fly Search"></div>
+      <p class="footer-tagline">SEO frameworks and consulting from Niki Mosier. Helping practitioners do their best work.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="/shop.html">Shop</a></li>
+        <li><a href="/consulting.html">Consulting</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/aeo-checklist.html">Free Checklist</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/niki-mosier/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:seo@nikimosier.com">Email</a></li>
+        <li><a href="https://nikimosier.com" target="_blank" rel="noopener">nikimosier.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Confidence Fly Search. All rights reserved.
+  </div>
+</footer>
+
+<!-- ========================================
+     SCRIPTS
+     ======================================== -->
+<script>
+// Sticky nav shadow on scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Mobile menu toggle
+const toggle = document.getElementById('navToggle');
+const mobile = document.getElementById('navMobile');
+const overlay = document.getElementById('navOverlay');
+
+function toggleMenu() {
+  toggle.classList.toggle('open');
+  mobile.classList.toggle('open');
+  overlay.classList.toggle('open');
+}
+
+toggle.addEventListener('click', toggleMenu);
+overlay.addEventListener('click', toggleMenu);
+
+// Close mobile menu on link click
+mobile.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (mobile.classList.contains('open')) toggleMenu();
+  });
+});
+
+// FAQ Accordion functionality
+const faqQuestions = document.querySelectorAll('.faq-question');
+
+faqQuestions.forEach(question => {
+  question.addEventListener('click', () => {
+    const faqItem = question.closest('.faq-item');
+    const isOpen = faqItem.classList.contains('open');
+
+    // Close all other items
+    document.querySelectorAll('.faq-item.open').forEach(item => {
+      if (item !== faqItem) {
+        item.classList.remove('open');
+      }
+    });
+
+    // Toggle current item
+    faqItem.classList.toggle('open');
+  });
+});
+</script>
+
+<!-- LinkedIn Insight Tag -->
+<script type="text/javascript">
+_linkedin_partner_id = "10071524";
+window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+</script><script type="text/javascript">
+(function(l) {
+if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
+window.lintrk.q=[]}
+var s = document.getElementsByTagName("script")[0];
+var b = document.createElement("script");
+b.type = "text/javascript";b.async = true;
+b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+s.parentNode.insertBefore(b, s);})(window.lintrk);
+</script>
+<noscript>
+<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10071524&fmt=gif" />
+</noscript>
+<script>
+(function(){
+  var f=document.getElementById('extForm'),err=document.getElementById('extErr');
+  document.getElementById('addChrome').addEventListener('click',function(){if(window.gtag)gtag('event','extension_add_click',{location:'hero'});});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.style.display='none';
+    var em=document.getElementById('extEmail').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Enter a valid email.';err.style.display='block';return;}
+    var btn=document.getElementById('extGo');btn.disabled=true;btn.textContent='Sending...';
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+      .then(function(r){if(!r.ok)throw 0;
+        [].forEach.call(f.querySelectorAll('label,input,textarea,button'),function(x){if(!x.closest('.ext-thanks'))x.style.display='none';});
+        document.getElementById('extThanks').style.display='block';
+        if(window.gtag)gtag('event','extension_signup',{has_request:!!document.getElementById('extReq').value.trim()});})
+      .catch(function(){btn.disabled=false;btn.textContent='Send';err.textContent='Something went wrong. Email seo@nikimosier.com instead.';err.style.display='block';});
+  });
+})();
+</script>
+</body>
+</html>
